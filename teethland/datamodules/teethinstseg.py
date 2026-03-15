@@ -199,18 +199,19 @@ class TeethInstSegDataModule(TeethSegDataModule):
         classes,
         idxs,
     ):
-        with open('fdi_pair_distrs.json', 'r') as f:
+        with open('txts/fdi_pair_distrs.json', 'r') as f:
             pair_normals = json.load(f)
         means = torch.tensor(pair_normals['means']).to(classes.F.device)
         covs = torch.tensor(pair_normals['covs']).to(classes.F.device)
-
-        offset = 16 * self.is_lower[0]
+        
+        nt = classes.F.shape[1]
+        offset = nt * self.is_lower[0]
         normals = MultivariateNormal(
-            loc=means[offset:offset + 16, offset:offset + 16, :2],
-            covariance_matrix=covs[offset:offset + 16, offset:offset + 16, :2, :2],
+            loc=means[offset:offset + nt, offset:offset + nt, :2],
+            covariance_matrix=covs[offset:offset + nt, offset:offset + nt, :2, :2],
         )
 
-        trans_log_probs = torch.zeros(idxs.shape[0] - 1, 16, 16).to(classes.F)
+        trans_log_probs = torch.zeros(idxs.shape[0] - 1, nt, nt).to(classes.F)
         for i, (idx1, idx2) in enumerate(zip(idxs[:-1], idxs[1:])):
             offsets = classes.C[idx2] - classes.C[idx1]
             trans_log_probs[i] = normals.log_prob(offsets[:2])
@@ -229,12 +230,13 @@ class TeethInstSegDataModule(TeethSegDataModule):
         q = torch.zeros_like(log_probs)
         q[0] = -tooth_factor * log_probs[idxs[0]]
 
-        up = torch.arange(16).to(classes.F.device)
+        up = torch.arange(q.shape[1]).to(classes.F.device)
         p = torch.zeros_like(q).long()
+        # print(p.shape, up.shape, log_probs.shape)
         p[0] = up
 
         for i in range(1, classes.F.shape[0]):
-            for j in range(16):
+            for j in range(q.shape[1]):
                 prev_costs = q[i - 1]
                 trans_costs = -trans_log_probs[i - 1, :, j]
                 trans_costs[j] = 40

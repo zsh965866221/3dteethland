@@ -1,4 +1,4 @@
-work_dir: '/home/mkaailab/Documents/logs/tooth_segmentation'
+work_dir: 'workdir'
 version: test
 seed: 0
 
@@ -18,9 +18,7 @@ model:
     stratified_downsample_ratio: 0.26
     crpe_bins: 80
     transformer_lr_ratio: 0.1
-    checkpoint_path: '/home/mkaailab/Documents/IOS/partials/checkpoints/china_align_all_0.ckpt'
-    checkpoint_path: 'checkpoints/3dteethseg_align_all.ckpt'
-    checkpoint_path: '/mnt/diag/IOS/partials/checkpoints/3dteethseg_align_all.ckpt'
+    checkpoint_path: checkpoints/align.ckpt
     lr: 0.001
     weight_decay: 0.0001
     epochs: 1000
@@ -42,11 +40,7 @@ model:
     stratified_downsample_ratio: 0.26
     crpe_bins: 80
     transformer_lr_ratio: 0.1
-    checkpoint_path: '/home/mkaailab/Documents/IOS/partials/checkpoints/china_instseg_partialnoalign_4.ckpt'
-    # checkpoint_path: 'checkpoints/3dteethseg_instseg_all.ckpt'
-    checkpoint_path: '/home/mkaailab/Documents/IOS/3dteethland/code/checkpoints/maud_lu_instseg.ckpt'
-    checkpoint_path: '/mnt/diag/IOS/Maud Wijbrandts/checkpoints/maud_lu_c_panoptic_2/checkpoints/weights-epoch=199.ckpt'
-    checkpoint_path: '/home/mkaailab/Documents/logs/tooth_segmentation/zainab2_instseg/checkpoints/weights-epoch=199.ckpt'
+    checkpoint_path: checkpoints/instseg_full.ckpt
     lr: 0.0006
     weight_decay: 0.0001
     epochs: 200  # overfitting after 600
@@ -67,7 +61,7 @@ model:
     stratified_downsample_ratio: 0.26
     crpe_bins: 80
     transformer_lr_ratio: 0.1
-    checkpoint_path: '/mnt/diag/IOS/mixed_ios/checkpoints/mixedseg_fold0.ckpt'
+    checkpoint_path: checkpoints/instseg_full.ckpt
     lr: 0.0006
     weight_decay: 0.0001
     epochs: 200
@@ -89,8 +83,7 @@ model:
     stratified_downsample_ratio: 0.26
     crpe_bins: 80
     transformer_lr_ratio: 0.1
-    checkpoint_path: 'checkpoints/landmarks_full.ckpt'
-    checkpoint_path: 'checkpoints/landmarks_ablation.ckpt'
+    checkpoint_path: checkpoints/landmarks_full.ckpt
     lr: 0.0006
     weight_decay: 0.0001
     epochs: 500
@@ -147,25 +140,23 @@ model:
     min_points: 40  # [30, 50]
     weighted_cluster: True
     weighted_average: True
-  do_align: True
-  tta: True
+  do_align: False
+  tta: False
   stage2_iters: 2
   post_process_seg: True
-  post_process_labels: True
+  post_process_labels: False
 
 accumulate_grad_batches: 1  # 1 better segmentation, worse classification
 gradient_clip_norm: 35  # 10 is worse
 
-out_dir: '/home/mkaailab/Documents/IOS/Zainab Bousshimad/data/clean'
+out_dir: /workspace/data/zsh_o/datas/3DTeethLand/preds
 datamodule:
-  root: '/home/mkaailab/Documents/IOS/Zainab Bousshimad/data/root_first50_review_fdis'
-  root: '/home/mkaailab/Documents/IOS/Zainab Bousshimad/data/clean scans'
-  # root: '/home/mkaailab/Documents/IOS/Zainab Bousshimad/data/single_teeth'
-  landmarks_root: '/home/mkaailab/Documents/IOS/3dteethland/data/3DTeethLand_landmarks_train'
+  root: /workspace/data/zsh_o/datas/3DTeethLand/our_datas
+  landmarks_root: '/workspace/data/zsh_o/datas/3DTeethLand'
   regex_filter: ''
   extensions: ['ply', 'stl', 'obj']
   # fold: 0
-  fold: 'zainab2_fold_4.txt'
+  fold: txts/ours-1000-200260312.txt
   norm: true
   clean: true  # TODO: Set to true for Grand Challenge inference
   val_size: 0.2
@@ -179,8 +170,8 @@ datamodule:
   uniform_density_voxel_size: [0.025, 0.01]  # instseg, single-tooth
   proposal_points: 12000
   max_proposals: 8
-  m3_as_m2: False
-  distinguish_left_right: true
+  m3_as_m2: True
+  distinguish_left_right: false
   random_partial: False
   distinguish_upper_lower: False  # True worse
   label_as_instance: False

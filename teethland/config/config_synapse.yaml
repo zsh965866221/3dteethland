@@ -1,4 +1,4 @@
-work_dir: '/output'
+work_dir: '/workdir'
 version: synapse
 seed: 0
 
@@ -57,8 +57,8 @@ gradient_clip_norm: 35  # 10 is worse
 out_dir: '/output'
 datamodule:
   # root: '/home/mkaailab/Documents/IOS/3dteethland/data/lower_upper'
-  root: '/input'
-  landmarks_root: '/home/mkaailab/Documents/IOS/3dteethland/data/3DTeethLand_landmarks_train'
+  root: '/workspace/data/3DTeethSeg2022'
+  landmarks_root: '/workspace/data/zsh_o/datas/3DTeethLand'
   regex_filter: ''
   extensions: ['ply', 'stl', 'obj']
   clean: True  # TODO: Set to true for Grand Challenge inference
