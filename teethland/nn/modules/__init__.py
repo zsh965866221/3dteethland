@@ -4,7 +4,7 @@ from teethland.nn.modules.criterion import (
     IdentificationLoss,
     LandmarkLoss,
     LandmarkLoss,
-    PoolingLandmarkLoss,
+    # PoolingLandmarkLoss,
     SpatialEmbeddingLoss,
 )
 from teethland.nn.modules.downsample import DownsampleBlock

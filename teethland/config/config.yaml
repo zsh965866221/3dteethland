@@ -1,5 +1,5 @@
-work_dir: '/home/mkaailab/Documents/logs/tooth_segmentation'
-version: mixedseg_fold99
+work_dir: 'workdir/checkpoint'
+version: zsh
 seed: 0
 
 model:
@@ -62,7 +62,7 @@ model:
     crpe_bins: 80
     transformer_lr_ratio: 0.1
     # checkpoint_path: 'checkpoints/landmarks.ckpt'
-    checkpoint_path: '/home/mkaailab/Documents/logs/tooth_segmentation/landmarks_full/checkpoints/weights-epoch=499.ckpt'
+    checkpoint_path: 'checkpoints/landmarks_full.ckpt'
     lr: 0.0006
     weight_decay: 0.0001
     epochs: 500
@@ -77,13 +77,11 @@ model:
 accumulate_grad_batches: 1  # 1 better segmentation, worse classification
 gradient_clip_norm: 35  # 10 is worse
 
-out_dir: ''
+out_dir: 'new_output'
 datamodule:
-  root: '/mnt/diag/IOS/3dteethseg/full_dataset/lower_upper'
-  root: '/home/mkaailab/Documents/IOS/3dteethland/code/input'
-  root: '/home/mkaailab/Documents/IOS/Brazil/cases'
-  root: '/home/mkaailab/Documents/IOS/3dteethland/data/unseen'
-  landmarks_root: '/home/mkaailab/Documents/IOS/3dteethland/data/3DTeethLand_landmarks_train'
+  # root: '/workspace/data/3DTeethSeg2022'
+  root: /workspace/data/zsh_o/datas/3DTeethLand/our_datas
+  landmarks_root: '/workspace/data/zsh_o/datas/3DTeethLand'
   regex_filter: ''
   extensions: ['ply', 'stl', 'obj']
   fold: 4

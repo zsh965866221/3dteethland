@@ -36,7 +36,7 @@ def predict(stage: str, mixed: bool, devices: int, config: str):
         in_channels=dm.num_channels,
         num_classes=dm.num_classes,
         **config['model'],
-        out_dir=Path('dentalnetPr' if stage == 'instances' else config['out_dir']),
+        out_dir=Path(config['out_dir']),
     )
 
     logger = TensorBoardLogger(

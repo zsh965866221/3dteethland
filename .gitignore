@@ -167,3 +167,5 @@ scratch*
 *.pkl
 input/
 output/
+new_output/
+workdir/
